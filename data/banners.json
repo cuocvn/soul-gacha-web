@@ -1,0 +1,12 @@
+﻿[
+ {
+  "id":"banner1",
+  "name":"Banner Thuong",
+  "characters":[
+   "top1",
+   "jung1",
+   "mid1",
+   "sp1"
+  ]
+ }
+]

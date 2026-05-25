@@ -1,0 +1,1450 @@
+﻿/* =========================
+   SOUL GACHA PREMIUM UI
+   Theme: blue white fantasy RPG
+========================= */
+
+:root {
+  --bg-main: #dff5ff;
+  --bg-soft: rgba(255, 255, 255, 0.78);
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --blue-1: #e6f8ff;
+  --blue-2: #9de7ff;
+  --blue-3: #42bff5;
+  --blue-4: #0d8dca;
+  --gold: #ffd66b;
+  --gold-dark: #c58b18;
+  --text-main: #123047;
+  --text-soft: #557084;
+  --danger: #ff5e78;
+  --success: #42d392;
+  --shadow-soft: 0 10px 30px rgba(27, 126, 180, 0.18);
+  --shadow-card: 0 8px 22px rgba(28, 102, 145, 0.18);
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+}
+
+* {
+  font-family: "Segoe UI", Arial, sans-serif;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue-3) var(--blue-1);
+}
+
+body {
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top left, rgba(136, 224, 255, 0.65), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(255, 225, 150, 0.38), transparent 30%),
+    linear-gradient(135deg, #e8f9ff, #c9f1ff 45%, #eafff5);
+}
+
+/* =========================
+   AUTH SCREEN
+========================= */
+
+.auth-box {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.96), rgba(236,249,255,0.96));
+  border: 1px solid rgba(95, 202, 255, 0.7);
+  box-shadow:
+    0 20px 60px rgba(46, 153, 205, 0.26),
+    inset 0 0 25px rgba(255,255,255,0.75);
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-box::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    conic-gradient(from 180deg, transparent, rgba(89,205,255,0.18), transparent, rgba(255,214,107,0.18), transparent);
+  animation: uiRotate 8s linear infinite;
+  z-index: 0;
+}
+
+.auth-box > * {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-box h1 {
+  margin-top: 0;
+  font-size: 34px;
+  letter-spacing: 1px;
+  color: var(--blue-4);
+  text-shadow: 0 2px 10px rgba(66, 191, 245, 0.32);
+}
+
+input {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(66,191,245,0.55);
+  outline: none;
+  color: var(--text-main);
+  box-shadow: inset 0 2px 8px rgba(50, 120, 170, 0.08);
+}
+
+input:focus {
+  border-color: var(--blue-4);
+  box-shadow:
+    0 0 0 3px rgba(66, 191, 245, 0.18),
+    inset 0 2px 8px rgba(50, 120, 170, 0.08);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  background:
+    linear-gradient(180deg, #bff0ff, #55caff);
+  color: #07344d;
+  border: 1px solid rgba(13, 141, 202, 0.38);
+  box-shadow:
+    0 5px 14px rgba(28, 146, 205, 0.22),
+    inset 0 1px 0 rgba(255,255,255,0.75);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+  box-shadow:
+    0 9px 22px rgba(28, 146, 205, 0.28),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+button:disabled {
+  filter: grayscale(0.8);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================
+   TOP BAR
+========================= */
+
+.topbar {
+  height: 68px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.94), rgba(232,249,255,0.88));
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(66,191,245,0.45);
+  box-shadow: 0 6px 18px rgba(30, 140, 190, 0.14);
+  padding: 8px 16px;
+}
+
+.topbar > div:not(#playerAvatar),
+#playerLevelBox {
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(66,191,245,0.35);
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+#playerAvatar {
+  width: 52px !important;
+  height: 52px !important;
+  border: 2px solid rgba(255, 214, 107, 0.9) !important;
+  box-shadow:
+    0 0 0 3px rgba(66,191,245,0.28),
+    0 6px 18px rgba(0,0,0,0.18);
+}
+
+/* =========================
+   LOBBY
+========================= */
+
+#lobby {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.75), transparent 18%),
+    radial-gradient(circle at 75% 30%, rgba(157,231,255,0.7), transparent 20%),
+    radial-gradient(circle at 50% 90%, rgba(122,243,190,0.45), transparent 24%),
+    linear-gradient(135deg, #bcefff, #ccf8d6);
+}
+
+#lobby::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.26) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.26) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.npc {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.95), rgba(230,248,255,0.9));
+  border: 1px solid rgba(66,191,245,0.5);
+  box-shadow: var(--shadow-card);
+  color: var(--text-main);
+  min-width: 110px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.npc:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(27, 126, 180, 0.25);
+}
+
+.lobby-player-img {
+  width: 88px !important;
+  height: 112px !important;
+  border-radius: 20px !important;
+  border: 2px solid rgba(255,255,255,0.95) !important;
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.22),
+    0 0 0 4px rgba(66,191,245,0.25);
+}
+
+/* =========================
+   TASKBAR
+========================= */
+
+.taskbar {
+  height: 78px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.96), rgba(230,249,255,0.94));
+  backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(66,191,245,0.45);
+  box-shadow: 0 -8px 22px rgba(30, 140, 190, 0.14);
+  padding: 12px;
+}
+
+.taskbar button {
+  border-radius: 18px;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+/* =========================
+   MODAL / SCREENS
+========================= */
+
+.modal {
+  background:
+    radial-gradient(circle at top, rgba(83, 196, 255, 0.24), transparent 32%),
+    rgba(7, 34, 54, 0.58);
+  backdrop-filter: blur(8px);
+}
+
+.modal-box {
+  width: 86vw !important;
+  height: 90vh !important;
+  max-height: 90vh !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(237,250,255,0.96));
+  border: 1px solid rgba(145, 224, 255, 0.75);
+  border-radius: 28px;
+  box-shadow:
+    0 30px 100px rgba(0,0,0,0.32),
+    inset 0 0 40px rgba(255,255,255,0.7);
+}
+
+#modalTitle {
+  margin-top: 0;
+  color: var(--blue-4);
+  font-size: 28px;
+  text-shadow: 0 2px 12px rgba(66, 191, 245, 0.22);
+}
+
+.close-btn {
+  border-radius: 50%;
+  width: 42px !important;
+  height: 42px;
+  padding: 0;
+  background: linear-gradient(180deg, #ffd6df, #ff7d93);
+  color: white;
+  border: none;
+}
+
+/* =========================
+   CHARACTER SCREEN
+========================= */
+
+.char-layout {
+  height: 78vh !important;
+  grid-template-columns: 1.55fr 0.95fr !important;
+  gap: 24px !important;
+}
+
+.char-main,
+.char-list {
+  background: rgba(255,255,255,0.66);
+  border: 1px solid rgba(66,191,245,0.34);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: inset 0 0 18px rgba(100,200,255,0.08);
+}
+
+.character-board {
+  background:
+    linear-gradient(180deg, rgba(246,252,255,0.95), rgba(255,255,255,0.86));
+  border: 1px solid rgba(66,191,245,0.34);
+  border-radius: 24px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.model-frame {
+  height: 500px !important;
+  border-radius: 26px !important;
+  border: 2px solid rgba(255, 214, 107, 0.85) !important;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(255,255,255,0.98), transparent 22%),
+    radial-gradient(circle at 50% 60%, rgba(98,207,255,0.25), transparent 45%),
+    linear-gradient(180deg, #ecfbff, #ffffff);
+  box-shadow:
+    inset 0 0 40px rgba(66,191,245,0.16),
+    0 12px 28px rgba(30, 140, 190, 0.16);
+}
+
+.character-model-img {
+  object-fit: cover !important;
+  object-position: center top !important;
+  transition: transform 0.22s ease;
+}
+
+.character-model-img:hover {
+  transform: scale(1.04);
+}
+
+.model-center h2 {
+  margin-bottom: 4px;
+  font-size: 26px;
+  color: var(--blue-4);
+}
+
+.equip-box {
+  border: 1px solid rgba(66,191,245,0.55) !important;
+  background:
+    linear-gradient(180deg, #f7fdff, #e8f8ff) !important;
+  box-shadow: 0 5px 16px rgba(32, 140, 190, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.equip-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(32, 140, 190, 0.22);
+}
+
+.equip-box.equipped {
+  background:
+    linear-gradient(180deg, #fff7d6, #ffffff) !important;
+  border-color: rgba(255, 205, 64, 0.9) !important;
+  box-shadow:
+    0 0 0 3px rgba(255,214,107,0.18),
+    0 10px 24px rgba(197,139,24,0.16);
+}
+
+.stats-grid {
+  border: 1px solid rgba(66,191,245,0.35) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.88), rgba(233,249,255,0.86)) !important;
+  box-shadow: var(--shadow-card);
+}
+
+.stats-grid div {
+  background: rgba(255,255,255,0.75);
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(66,191,245,0.18);
+}
+
+.char-card {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.95), rgba(237,249,255,0.9));
+  border: 1px solid rgba(66,191,245,0.35);
+  box-shadow: 0 6px 14px rgba(32, 140, 190, 0.10);
+}
+
+.char-card:hover {
+  transform: translateX(-3px);
+  border-color: var(--gold);
+}
+
+/* =========================
+   TEAM SLOTS
+========================= */
+
+.team-grid {
+  grid-template-columns: repeat(3, 205px) !important;
+  justify-content: center;
+}
+
+.slot {
+  width: 205px !important;
+  height: 240px !important;
+  border: 2px dashed rgba(66,191,245,0.75) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.9), rgba(232,249,255,0.8));
+  box-shadow: inset 0 0 20px rgba(66,191,245,0.08);
+}
+
+.slot:hover {
+  border-color: var(--gold) !important;
+  box-shadow:
+    inset 0 0 22px rgba(255,214,107,0.18),
+    0 8px 20px rgba(32, 140, 190, 0.12);
+}
+
+.slot-img {
+  height: 180px !important;
+  border-radius: 16px !important;
+}
+
+.slot-name {
+  font-size: 16px !important;
+  color: var(--text-main);
+}
+
+/* =========================
+   BAG
+========================= */
+
+.bag-layout {
+  gap: 22px !important;
+}
+
+.bag-left,
+.bag-detail {
+  background: rgba(255,255,255,0.72) !important;
+  border: 1px solid rgba(66,191,245,0.38) !important;
+  box-shadow: var(--shadow-card);
+}
+
+.bag-tabs button {
+  border-radius: 999px;
+}
+
+.active-tab {
+  background:
+    linear-gradient(180deg, #5ed3ff, #0d9fe3) !important;
+  color: white !important;
+}
+
+.bag-item {
+  border: 1px solid rgba(66,191,245,0.35) !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.98), rgba(238,249,255,0.92)) !important;
+  box-shadow: 0 7px 16px rgba(32, 140, 190, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.bag-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold) !important;
+  box-shadow: 0 12px 26px rgba(32, 140, 190, 0.2);
+}
+
+/* =========================
+   GACHA
+========================= */
+
+.gacha-circle {
+  width: 310px !important;
+  height: 310px !important;
+  background:
+    radial-gradient(circle, #ffffff 0%, #dff7ff 34%, #75d9ff 70%, #0d9fe3 100%) !important;
+  border: 4px solid rgba(255, 214, 107, 0.9);
+  box-shadow:
+    0 0 35px rgba(66,191,245,0.48),
+    inset 0 0 35px rgba(255,255,255,0.9);
+  animation: pulseGlow 2.2s ease-in-out infinite;
+}
+
+.gacha-img {
+  width: 150px !important;
+  height: 150px !important;
+  border: 3px solid rgba(255,255,255,0.95);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+}
+
+.gacha-small-card {
+  border: 1px solid rgba(66,191,245,0.35);
+  box-shadow: 0 4px 12px rgba(32, 140, 190, 0.12);
+}
+
+/* =========================
+   CAMPAIGN
+========================= */
+
+.campaign-box {
+  background: rgba(255,255,255,0.62);
+  border: 1px solid rgba(66,191,245,0.28);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.chapter-bar h3 {
+  font-size: 26px;
+  color: var(--blue-4);
+}
+
+.stage-map {
+  padding: 28px !important;
+  gap: 22px !important;
+}
+
+.stage-btn {
+  width: 92px !important;
+  height: 74px !important;
+  border-radius: 22px !important;
+  background:
+    linear-gradient(180deg, #ffffff, #dff7ff) !important;
+  border: 1px solid rgba(66,191,245,0.55) !important;
+}
+
+.stage-btn.done {
+  background:
+    linear-gradient(180deg, #fff4bd, #ffd66b) !important;
+  box-shadow:
+    0 0 0 4px rgba(255,214,107,0.22),
+    0 10px 25px rgba(197,139,24,0.22) !important;
+}
+
+/* =========================
+   BATTLE
+========================= */
+
+.battle-moba {
+  height: 78vh !important;
+}
+
+.battle-ground {
+  border: 2px solid rgba(255, 214, 107, 0.78) !important;
+  background:
+    linear-gradient(135deg, rgba(70,170,255,0.28), rgba(80,185,125,0.40)),
+    radial-gradient(circle at 20% 85%, rgba(255,255,255,0.75), transparent 22%),
+    radial-gradient(circle at 80% 18%, rgba(255,255,255,0.52), transparent 25%),
+    linear-gradient(135deg, #b8efff, #c8f7d4) !important;
+  box-shadow:
+    inset 0 0 45px rgba(255,255,255,0.48),
+    0 16px 36px rgba(28, 102, 145, 0.18);
+}
+
+.battle-piece {
+  background: rgba(255,255,255,0.92) !important;
+  border: 1px solid rgba(66,191,245,0.5) !important;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.14);
+}
+
+.battle-piece img {
+  border: 2px solid rgba(255,255,255,0.95);
+}
+
+.hp-bar {
+  background: rgba(40,40,40,0.18) !important;
+}
+
+.hp-bar div {
+  background:
+    linear-gradient(90deg, #39df85, #a9ff6a) !important;
+}
+
+.hit-effect {
+  box-shadow:
+    0 0 18px rgba(255,80,80,0.75),
+    inset 0 0 8px rgba(255,255,255,0.65);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 28px rgba(66,191,245,0.38),
+      inset 0 0 35px rgba(255,255,255,0.9);
+  }
+  50% {
+    box-shadow:
+      0 0 48px rgba(66,191,245,0.66),
+      0 0 24px rgba(255,214,107,0.42),
+      inset 0 0 45px rgba(255,255,255,1);
+  }
+}
+
+@keyframes uiRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================
+   RESPONSIVE SAFE
+========================= */
+
+@media (max-width: 1100px) {
+  .modal-box {
+    width: 94vw !important;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 190px) !important;
+  }
+
+  .slot {
+    width: 190px !important;
+  }
+
+  .bag-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+.sprite-unit {
+  transform: scale(0.38);
+  transform-origin: top center;
+  background-repeat: no-repeat;
+  image-rendering: auto;
+  margin: -6px auto -160px auto;
+  pointer-events: none;
+}
+
+.battle-piece:has(.sprite-unit) {
+  overflow: hidden;
+}
+
+
+.sprite-frame {
+  background-repeat: no-repeat;
+  background-position: 0px 0px;
+  background-size: calc(var(--fw) * 4) calc(var(--fh) * 2);
+  overflow: hidden;
+}
+
+.sprite-big {
+  width: 256px;
+  height: 279px;
+  transform: scale(1.75);
+  transform-origin: center center;
+  margin: 105px auto 115px auto;
+}
+
+.sprite-list {
+  width: 256px;
+  height: 279px;
+  transform: scale(0.45);
+  transform-origin: top left;
+  margin-right: -135px;
+  margin-bottom: -150px;
+}
+
+.sprite-slot {
+  width: 256px;
+  height: 279px;
+  transform: scale(0.55);
+  transform-origin: top center;
+  margin: -12px auto -120px auto;
+}
+
+.char-card:has(.sprite-list) {
+  min-height: 135px;
+  overflow: hidden;
+}
+
+.model-frame:has(.sprite-big) {
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.slot-content:has(.sprite-slot) {
+  overflow: hidden;
+}
+
+.sprite-frame {
+  background-repeat: no-repeat;
+  overflow: hidden;
+  image-rendering: auto;
+}
+
+.sprite-big {
+  transform: scale(1.95);
+  transform-origin: center center;
+  margin: 135px auto 145px auto;
+}
+
+.sprite-list {
+  transform: scale(0.33);
+  transform-origin: top left;
+  margin-right: -165px;
+  margin-bottom: -185px;
+}
+
+.sprite-slot {
+  transform: scale(0.55);
+  transform-origin: top center;
+  margin: -8px auto -125px auto;
+}
+
+.top-avatar-sprite {
+  transform: scale(0.18);
+  transform-origin: top center;
+  margin-top: 1px;
+}
+
+.lobby-player-sprite {
+  transform: scale(0.34);
+  transform-origin: top center;
+  margin-top: 0;
+}
+
+.battle-sprite {
+  transform: scale(0.36);
+  transform-origin: top center;
+  margin: -8px auto -170px auto;
+}
+
+.char-card {
+  min-height: 132px;
+  overflow: hidden;
+}
+
+#playerAvatar {
+  overflow: hidden;
+}
+
+#player {
+  overflow: visible;
+}
+
+.battle-piece {
+  overflow: hidden;
+}
+
+.no-sprite {
+  width: 70px;
+  height: 70px;
+  border: 1px dashed #7bd3ff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* RESET SPRITE SHEET - BACK TO NORMAL IMAGE */
+
+.sprite-frame,
+.sprite-big,
+.sprite-list,
+.sprite-slot,
+.top-avatar-sprite,
+.lobby-player-sprite,
+.battle-sprite {
+  display: none !important;
+}
+
+.character-model-img,
+.big-character-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+.list-img {
+  width: 130px !important;
+  height: 90px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 12px !important;
+}
+
+.slot-img {
+  width: 100% !important;
+  height: 180px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 16px !important;
+}
+
+.top-avatar-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+.lobby-player-img {
+  width: 88px !important;
+  height: 112px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+.battle-piece img {
+  width: 92px !important;
+  height: 88px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 14px !important;
+}
+
+.top-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
+}
+
+.lobby-player-img {
+  width: 88px;
+  height: 112px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.list-img {
+  width: 130px;
+  height: 90px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+}
+
+.slot-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+}
+
+.character-model-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.battle-piece img {
+  width: 92px;
+  height: 88px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 12px;
+}
+
+/* =========================
+   RESIZE MODAL TO 90%
+========================= */
+
+.modal-box {
+  width: 90vw !important;
+  height: 86vh !important;
+  max-height: 86vh !important;
+  padding: 18px 22px !important;
+  border-radius: 24px !important;
+}
+
+#modalTitle {
+  font-size: 25px !important;
+  margin-bottom: 12px !important;
+}
+
+#modalContent {
+  height: calc(86vh - 70px) !important;
+  overflow: hidden !important;
+}
+
+/* =========================
+   FIXED FOOTER TASKBAR
+========================= */
+
+.taskbar {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 66px !important;
+  padding: 8px 10px !important;
+  z-index: 2000 !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(4, 1fr) !important;
+  gap: 8px !important;
+
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.95), rgba(226,247,255,0.96)) !important;
+  border-top: 1px solid rgba(66,191,245,0.45) !important;
+  box-shadow: 0 -8px 22px rgba(30, 140, 190, 0.16) !important;
+}
+
+.taskbar button {
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border-radius: 16px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* chá»«a khoáº£ng dÆ°á»›i cho sáº£nh khÃ´ng bá»‹ taskbar che */
+#lobby {
+  padding-bottom: 78px !important;
+}
+
+/* =========================
+   CHARACTER SCREEN SMALLER
+========================= */
+
+.char-layout {
+  height: calc(86vh - 90px) !important;
+  grid-template-columns: 1.45fr 0.9fr !important;
+  gap: 18px !important;
+}
+
+.char-main,
+.char-list {
+  padding: 12px !important;
+  border-radius: 18px !important;
+}
+
+/* Khung tá»•ng nhÃ¢n váº­t nhá» láº¡i */
+.character-board {
+  grid-template-columns: 82px 1fr 82px !important;
+  gap: 10px !important;
+  padding: 12px !important;
+  border-radius: 20px !important;
+  margin-bottom: 10px !important;
+}
+
+/* Cá»™t trang bá»‹ nhá» láº¡i */
+.equip-column {
+  grid-template-rows: repeat(3, 78px) !important;
+  gap: 8px !important;
+}
+
+.equip-box {
+  height: 78px !important;
+  min-height: 78px !important;
+  border-radius: 12px !important;
+  padding: 4px !important;
+}
+
+.equip-icon {
+  width: 34px !important;
+  height: 34px !important;
+  font-size: 18px !important;
+  margin-bottom: 4px !important;
+}
+
+.equip-name {
+  font-size: 11px !important;
+  line-height: 13px !important;
+}
+
+.equip-box img,
+.equip-img {
+  width: 42px !important;
+  height: 42px !important;
+  object-fit: cover !important;
+  border-radius: 8px !important;
+}
+
+/* Khung hÃ¬nh nhÃ¢n váº­t nhá» láº¡i */
+.model-frame {
+  height: 390px !important;
+  border-radius: 20px !important;
+}
+
+.model-center h2 {
+  font-size: 23px !important;
+  margin: 10px 0 4px 0 !important;
+}
+
+.model-center p {
+  margin: 4px 0 !important;
+  font-size: 14px !important;
+}
+
+/* áº¢nh nhÃ¢n váº­t trong chi tiáº¿t */
+.character-model-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
+/* Panel trang bá»‹ chá»n nhá» láº¡i */
+.equip-panel {
+  padding: 10px !important;
+  margin: 8px 0 !important;
+  border-radius: 14px !important;
+}
+
+.equip-panel h3 {
+  margin: 4px 0 8px 0 !important;
+  font-size: 17px !important;
+}
+
+.equip-panel p {
+  margin: 5px 0 !important;
+  font-size: 13px !important;
+}
+
+.equip-panel button {
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  width: auto !important;
+  margin-right: 6px !important;
+}
+
+/* ThÃ´ng sá»‘ nhá» láº¡i */
+.stats-grid {
+  padding: 10px !important;
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+
+.stats-grid div {
+  padding: 7px 10px !important;
+  font-size: 13px !important;
+}
+
+/* Äá»™i hÃ¬nh 6 slot nhá» láº¡i Ä‘á»ƒ khÃ´ng Ä‘áº©y nÃºt xuá»‘ng */
+.team-grid {
+  grid-template-columns: repeat(3, 155px) !important;
+  gap: 12px !important;
+  justify-content: center !important;
+}
+
+.slot {
+  width: 155px !important;
+  height: 178px !important;
+  padding: 6px !important;
+  border-radius: 16px !important;
+}
+
+.slot-img {
+  height: 125px !important;
+  border-radius: 12px !important;
+}
+
+.slot-name {
+  font-size: 13px !important;
+  line-height: 15px !important;
+  margin-top: 5px !important;
+}
+
+/* List nhÃ¢n váº­t bÃªn pháº£i gá»n hÆ¡n */
+.char-list h3 {
+  font-size: 17px !important;
+  margin: 4px 0 12px 0 !important;
+}
+
+.char-card {
+  min-height: 92px !important;
+  padding: 8px !important;
+  gap: 10px !important;
+  border-radius: 14px !important;
+  margin-bottom: 8px !important;
+}
+
+.list-img {
+  width: 105px !important;
+  height: 70px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  border-radius: 10px !important;
+}
+
+.char-card b {
+  font-size: 14px !important;
+}
+
+.char-card div {
+  font-size: 13px !important;
+}
+
+/* NÃºt xÃ³a Ä‘á»™i hÃ¬nh gá»n */
+.char-main > button,
+button[onclick="clearTeam()"] {
+  height: 38px !important;
+  min-height: 38px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+}
+
+/* =========================
+   BAG / GACHA ALSO FIT BETTER
+========================= */
+
+.bag-layout {
+  height: calc(86vh - 90px) !important;
+}
+
+.bag-grid {
+  grid-template-columns: repeat(5, minmax(90px, 1fr)) !important;
+  gap: 10px !important;
+}
+
+.bag-item {
+  min-height: 120px !important;
+  padding: 7px !important;
+}
+
+.gacha-circle {
+  width: 260px !important;
+  height: 260px !important;
+}
+
+.battle-moba {
+  height: calc(86vh - 90px) !important;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-height: 760px) {
+  .modal-box {
+    height: 88vh !important;
+  }
+
+  #modalContent {
+    height: calc(88vh - 68px) !important;
+  }
+
+  .model-frame {
+    height: 330px !important;
+  }
+
+  .equip-column {
+    grid-template-rows: repeat(3, 68px) !important;
+  }
+
+  .equip-box {
+    height: 68px !important;
+    min-height: 68px !important;
+  }
+
+  .team-grid {
+    grid-template-columns: repeat(3, 135px) !important;
+  }
+
+  .slot {
+    width: 135px !important;
+    height: 158px !important;
+  }
+
+  .slot-img {
+    height: 108px !important;
+  }
+}
+
+/* =========================
+   IMAGE FULL ZOOM FIX
+   Cover full frame, no empty space
+========================= */
+
+/* Anh nhan vat lon */
+.character-model-img,
+.big-character-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Khung anh nhan vat lon */
+.model-frame {
+  overflow: hidden !important;
+}
+
+/* Anh trong danh sach nhan vat */
+.list-img {
+  width: 120px !important;
+  height: 78px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Anh trong slot doi hinh */
+.slot-img {
+  width: 100% !important;
+  height: 125px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Avatar appbar */
+.top-avatar-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Nhan vat di chuyen o sanh */
+.lobby-player-img {
+  width: 88px !important;
+  height: 112px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Anh battle */
+.battle-piece img {
+  width: 92px !important;
+  height: 88px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Anh gacha */
+.gacha-img {
+  width: 150px !important;
+  height: 150px !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* Anh item / trang bi */
+.bag-item img,
+.detail-img,
+.equip-choice img,
+.equip-box img,
+.equip-img {
+  object-fit: cover !important;
+  object-position: center top !important;
+}
+
+/* =========================
+   MOBILE JOYSTICK
+========================= */
+
+#joystick {
+  position: fixed;
+  left: 22px;
+  bottom: 92px;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  z-index: 3000;
+
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.6), rgba(97,203,255,0.25));
+  border: 2px solid rgba(66,191,245,0.65);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.18),
+    inset 0 0 18px rgba(255,255,255,0.65);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  touch-action: none;
+  user-select: none;
+}
+
+#joystickKnob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+
+  background:
+    linear-gradient(180deg, #ffffff, #61cbff);
+  border: 2px solid rgba(13,141,202,0.55);
+
+  box-shadow:
+    0 6px 14px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+
+  transition: transform 0.04s linear;
+}
+
+/* NhÃ¢n váº­t cÃ³ cáº£m giÃ¡c Ä‘ang bay khi di chuyá»ƒn */
+.moving-player {
+  animation: movingFloat 0.45s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.24));
+}
+
+@keyframes movingFloat {
+  from {
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    transform: translateY(-7px) scale(1.03);
+  }
+}
+
+/* NPC dá»… biáº¿t lÃ  báº¥m Ä‘Æ°á»£c */
+.npc {
+  cursor: pointer;
+}
+
+.npc::after {
+  content: "Tap";
+  display: block;
+  font-size: 11px;
+  color: #0d8dca;
+  margin-top: 3px;
+  font-weight: bold;
+}
+
+/* TrÃªn mÃ¡y tÃ­nh váº«n hiá»‡n joystick nhá», trÃªn mÃ n lá»›n lÃ m má» bá»›t */
+@media (min-width: 900px) {
+  #joystick {
+    opacity: 0.45;
+  }
+
+  #joystick:hover {
+    opacity: 1;
+  }
+}
+
+/* TrÃªn Ä‘iá»‡n thoáº¡i joystick to vÃ  rÃµ hÆ¡n */
+@media (max-width: 768px) {
+  #joystick {
+    width: 120px;
+    height: 120px;
+    left: 18px;
+    bottom: 86px;
+    opacity: 1;
+  }
+
+  #joystickKnob {
+    width: 50px;
+    height: 50px;
+  }
+}
+.shop-box {
+  padding: 20px;
+}
+
+.shop-card {
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #7bd3ff;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(32,140,190,0.12);
+}
+
+.shop-card h3 {
+  margin-top: 0;
+  color: #0d8dca;
+}
+
+.shop-card button {
+  width: 180px;
+  height: 42px;
+}
+
+/* =========================
+   MOBILE JOYSTICK
+========================= */
+
+#joystick {
+  position: fixed;
+  left: 22px;
+  bottom: 92px;
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  z-index: 3000;
+
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.6), rgba(97,203,255,0.25));
+  border: 2px solid rgba(66,191,245,0.65);
+  box-shadow:
+    0 8px 24px rgba(0,0,0,0.18),
+    inset 0 0 18px rgba(255,255,255,0.65);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  touch-action: none;
+  user-select: none;
+}
+
+#joystickKnob {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+
+  background:
+    linear-gradient(180deg, #ffffff, #61cbff);
+  border: 2px solid rgba(13,141,202,0.55);
+
+  box-shadow:
+    0 6px 14px rgba(0,0,0,0.18),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+
+  transition: transform 0.04s linear;
+}
+
+/* NhÃ¢n váº­t cÃ³ cáº£m giÃ¡c Ä‘ang bay khi di chuyá»ƒn */
+.moving-player {
+  animation: movingFloat 0.45s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 8px rgba(0,0,0,0.24));
+}
+
+@keyframes movingFloat {
+  from {
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    transform: translateY(-7px) scale(1.03);
+  }
+}
+
+/* NPC dá»… biáº¿t lÃ  báº¥m Ä‘Æ°á»£c */
+.npc {
+  cursor: pointer;
+}
+
+.npc::after {
+  content: "Tap";
+  display: block;
+  font-size: 11px;
+  color: #0d8dca;
+  margin-top: 3px;
+  font-weight: bold;
+}
+
+/* TrÃªn mÃ¡y tÃ­nh váº«n hiá»‡n joystick nhá», trÃªn mÃ n lá»›n lÃ m má» bá»›t */
+@media (min-width: 900px) {
+  #joystick {
+    opacity: 0.45;
+  }
+
+  #joystick:hover {
+    opacity: 1;
+  }
+}
+
+/* TrÃªn Ä‘iá»‡n thoáº¡i joystick to vÃ  rÃµ hÆ¡n */
+@media (max-width: 768px) {
+  #joystick {
+    width: 120px;
+    height: 120px;
+    left: 18px;
+    bottom: 86px;
+    opacity: 1;
+  }
+
+  #joystickKnob {
+    width: 50px;
+    height: 50px;
+  }
+}

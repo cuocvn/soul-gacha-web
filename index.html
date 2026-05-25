@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Soul Gacha Web</title>
+  <link rel="stylesheet" href="./css/style.css">`n  <link rel="stylesheet" href="./css/ui.css">
+</head>
+<body>
+
+<div id="authScreen" class="screen">
+  <div class="auth-box">
+    <h1>Soul Gacha</h1>
+    <input id="email" type="email" placeholder="Email">
+    <input id="password" type="password" placeholder="Mật khẩu">
+    <button id="btnLogin">Đăng nhập</button>
+    <button id="btnRegister">Đăng ký</button>
+    <p id="authMsg"></p>
+  </div>
+</div>
+
+<div id="gameScreen" class="screen hidden">
+  <div class="topbar">
+    <div id="playerAvatar">👤</div>
+    <div id="playerLevelBox">Lv: <span id="playerLevel">1</span></div>
+    <div>Vàng: <span id="gold">0</span></div>
+    <div>KC: <span id="diamond">0</span></div>
+    <div>Vé: <span id="ticket">0</span></div>
+    <button id="btnShop">Shop</button>
+  </div>
+
+  <div id="lobby">
+    <div class="npc" id="npcGacha">🎲<br>Gacha</div>
+<div class="npc" id="npcMonster">⚔️<br>Thao phat</div>
+    <div id="player">🧍</div>
+  </div>
+
+  <div class="taskbar">
+    <button id="btnCharacter">Nhân vật</button>
+    <button id="btnBag">Balo</button>
+    <button id="btnGacha">Gacha</button>
+    <button id="btnLogout">Đăng xuất</button>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button id="btnCloseModal" class="close-btn">X</button>
+    <h2 id="modalTitle">Title</h2>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script type="module" src="./js/auth.js"></script>
+<script type="module" src="./js/lobby.js"></script>
+<script type="module" src="./js/character.js"></script>
+<script type="module" src="./js/inventory.js"></script>
+<script type="module" src="./js/gacha.js"></script>
+<script type="module" src="./js/shop.js"></script>
+<script type="module" src="./js/campaign.js"></script>
+<script type="module" src="./js/shop.js"></script>
+</body>
+</html>
+
