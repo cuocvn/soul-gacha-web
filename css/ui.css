@@ -1448,3 +1448,42 @@ button[onclick="clearTeam()"] {
     height: 50px;
   }
 }
+
+.remote-player {
+  position: absolute;
+  z-index: 30;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+  transition: left 0.18s linear, top 0.18s linear;
+}
+
+.remote-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.9);
+  border: 2px solid #7bd3ff;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remote-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.remote-name {
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.85);
+  font-size: 11px;
+  font-weight: 700;
+  color: #123047;
+  white-space: nowrap;
+}
